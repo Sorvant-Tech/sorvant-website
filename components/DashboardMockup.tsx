@@ -163,11 +163,11 @@ export function DashboardMockup() {
         </aside>
 
         {/* Main Dashboard Area */}
-        <div className="p-4 sm:p-6">
+        <div className="min-w-0 p-4 sm:p-6">
           {/* Header Row: Welcome + Organisation Selector */}
           <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
                   Compliance Overview
                 </h2>
@@ -182,7 +182,7 @@ export function DashboardMockup() {
             </div>
 
             {/* Organisation Selector using Base UI Select */}
-            <div className="shrink-0">
+            <div className="w-full shrink-0 sm:w-auto">
               <Select.Root
                 value={selectedOrgId}
                 onValueChange={(val) => {
@@ -191,7 +191,7 @@ export function DashboardMockup() {
               >
                 <Select.Trigger
                   aria-label="Select organisation"
-                  className="inline-flex h-9 min-w-[230px] items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-xs font-medium text-foreground transition-colors hover:bg-surface-subtle"
+                  className="inline-flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-xs font-medium text-foreground transition-colors hover:bg-surface-subtle sm:w-auto sm:min-w-[230px]"
                 >
                   <span className="inline-flex items-center gap-2 truncate">
                     <Buildings
@@ -275,7 +275,7 @@ export function DashboardMockup() {
           {/* Middle Row: Compliance Status Visualisation + Recent Regulatory Updates */}
           <div className="mt-4 grid gap-4 lg:grid-cols-12">
             {/* Compliance Status Visualisation (Recharts) */}
-            <div className="rounded-lg border border-border bg-surface p-4 lg:col-span-5">
+            <div className="min-w-0 rounded-lg border border-border bg-surface p-4 lg:col-span-5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
                   Compliance Status
@@ -331,16 +331,16 @@ export function DashboardMockup() {
                 {org.statusBreakdown.map((item) => (
                   <div
                     key={item.status}
-                    className="flex items-center justify-between text-[11px]"
+                    className="flex min-w-0 items-center justify-between gap-1.5 text-[11px]"
                   >
-                    <span className="inline-flex items-center gap-1.5 text-body">
+                    <span className="inline-flex min-w-0 items-center gap-1.5 text-body">
                       <span
-                        className="h-2 w-2 rounded-xs"
+                        className="h-2 w-2 shrink-0 rounded-xs"
                         style={{ backgroundColor: item.fill }}
                       />
-                      {item.status}
+                      <span className="truncate">{item.status}</span>
                     </span>
-                    <span className="font-mono font-medium text-foreground">
+                    <span className="shrink-0 font-mono font-medium text-foreground">
                       {item.percentage}%
                     </span>
                   </div>
@@ -349,7 +349,7 @@ export function DashboardMockup() {
             </div>
 
             {/* Recent Regulatory Updates Panel */}
-            <div className="rounded-lg border border-border bg-surface p-4 lg:col-span-7">
+            <div className="min-w-0 rounded-lg border border-border bg-surface p-4 lg:col-span-7">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
                   Recent Regulatory Updates
@@ -376,7 +376,7 @@ export function DashboardMockup() {
                       </div>
                     </div>
                     <span
-                      className={`inline-flex shrink-0 items-center rounded px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`inline-flex shrink-0 self-start items-center rounded px-2 py-0.5 text-[10px] font-semibold sm:self-auto ${
                         upd.impactStatus === "High Impact"
                           ? "bg-ink text-ink-foreground"
                           : upd.impactStatus === "Medium Impact"
@@ -393,8 +393,8 @@ export function DashboardMockup() {
           </div>
 
           {/* Bottom Row: Remediation Tasks Panel */}
-          <div className="mt-4 rounded-lg border border-border bg-surface p-4">
-            <div className="flex items-center justify-between">
+          <div className="mt-4 min-w-0 rounded-lg border border-border bg-surface p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
                 Remediation Tasks
               </h3>
@@ -469,13 +469,13 @@ function KpiCard({
 }: KpiCardProps) {
   return (
     <div
-      className={`rounded-lg border p-3 ${
+      className={`min-w-0 rounded-lg border p-3 ${
         darkEmphasis
           ? "border-border bg-ink text-ink-foreground"
           : "border-border bg-surface-subtle/60 text-foreground"
       }`}
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-start justify-between gap-2">
         <span
           className={`text-[11px] font-medium ${
             darkEmphasis ? "text-ink-foreground/75" : "text-muted"
@@ -485,17 +485,17 @@ function KpiCard({
         </span>
         <Icon
           size={14}
-          className={
+          className={`shrink-0 ${
             darkEmphasis
               ? "text-ink-foreground"
               : highlight
               ? "text-accent-text"
               : "text-muted"
-          }
+          }`}
           aria-hidden="true"
         />
       </div>
-      <div className="mt-1.5 flex items-baseline justify-between gap-2">
+      <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
         <span className="font-mono text-xl font-semibold tracking-tight tabular-nums">
           {value}
         </span>

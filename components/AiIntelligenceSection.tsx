@@ -166,7 +166,7 @@ export function AiIntelligenceSection() {
                 </div>
 
                 {/* Suggested Obligation */}
-                <div className="rounded-lg border border-accent/25 bg-accent/5 p-4">
+                <div className="rounded-lg border bg-accent/5 border-accent/25 p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-accent-text">
                     Suggested Compliance Obligation
                   </p>

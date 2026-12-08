@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+:root {
+  /* Light palette */
+  --background-light: #ffffff;
+  --surface-card-light: #ffffff;
+  --surface-subtle-light: #f8fafc;
+  --surface-navy-light: #0b1220;
+  --border-subtle-light: #e2e8f0;
+  --border-strong-light: #cbd5e1;
+  --foreground-light: #080b12;
+  --text-body-light: #334155;
+  --text-muted-light: #64748b;
+  --text-faint-light: #94a3b8;
+  --accent-light: #2563eb;
+  --accent-hover-light: #1d4ed8;
+  --accent-text-light: #2563eb;
+  --ink-surface-light: #080b12;
+  --ink-surface-hover-light: #1e293b;
+  --ink-foreground-light: #ffffff;
+  --backdrop-light: #080b12;
+  --grid-dot-light: #cbd5e1;
+  --chart-compliant-light: #2563eb;
+  --chart-attention-light: #64748b;
+  --chart-review-light: #94a3b8;
+  --chart-critical-light: #0b1220;
+
+  /* Dark palette — low-chroma obsidian/graphite with white-alpha hairlines */
+  --background-dark: #090a0c;
+  --surface-card-dark: #111317;
+  --surface-subtle-dark: #171a20;
+  --surface-navy-dark: #13161c;
+  --border-subtle-dark: oklch(1 0 0 / 0.08);
+  --border-strong-dark: oklch(1 0 0 / 0.14);
+  --foreground-dark: #f4f4f5;
+  --text-body-dark: #c4c7cf;
+  --text-muted-dark: #8c919e;
+  --text-faint-dark: #5c616e;
+  --accent-dark: #2f6feb;
+  --accent-hover-dark: #3b82f6;
+  --accent-text-dark: #6ca0ff;
+  --ink-surface-dark: #f4f4f5;
+  --ink-surface-hover-dark: #e4e4e7;
+  --ink-foreground-dark: #090a0c;
+  --backdrop-dark: #020305;
+  --grid-dot-dark: oklch(1 0 0 / 0.06);
+  --chart-compliant-dark: #3b82f6;
+  --chart-attention-dark: #94a3b8;
+  --chart-review-dark: #525866;
+  --chart-critical-dark: #f4f4f5;
+
+  /* Layered surface shadows */
+  --shadow-card-light:
+    0px 0px 0px 1px oklch(0 0 0 / 0.06),
+    0px 1px 2px -1px oklch(0 0 0 / 0.06),
+    0px 2px 4px 0px oklch(0 0 0 / 0.04);
+  --shadow-mockup-light:
+    0px 0px 0px 1px oklch(0 0 0 / 0.07),
+    0px 20px 50px -12px rgba(8, 11, 18, 0.12);
+  --shadow-card-dark:
+    0px 0px 0px 1px oklch(1 0 0 / 0.08),
+    inset 0px 1px 0px 0px oklch(1 0 0 / 0.05);
+  --shadow-mockup-dark:
+    0px 0px 0px 1px oklch(1 0 0 / 0.09),
+    inset 0px 1px 0px 0px oklch(1 0 0 / 0.06),
+    0px 24px 48px -12px rgba(0, 0, 0, 0.55);
+
+  /* Semantic tokens (light default) */
+  --background: var(--background-light);
+  --surface-card: var(--surface-card-light);
+  --surface-subtle: var(--surface-subtle-light);
+  --surface-navy: var(--surface-navy-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --foreground: var(--foreground-light);
+  --text-body: var(--text-body-light);
+  --text-muted: var(--text-muted-light);
+  --text-faint: var(--text-faint-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-text: var(--accent-text-light);
+  --ink-surface: var(--ink-surface-light);
+  --ink-surface-hover: var(--ink-surface-hover-light);
+  --ink-foreground: var(--ink-foreground-light);
+  --backdrop: var(--backdrop-light);
+  --grid-dot: var(--grid-dot-light);
+  --chart-compliant: var(--chart-compliant-light);
+  --chart-attention: var(--chart-attention-light);
+  --chart-review: var(--chart-review-light);
+  --chart-critical: var(--chart-critical-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-mockup: var(--shadow-mockup-light);
+
+  /* Fallback for browsers without light-dark() support */
+  @media (prefers-color-scheme: dark) {
+    --background: var(--background-dark);
+    --surface-card: var(--surface-card-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --surface-navy: var(--surface-navy-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --foreground: var(--foreground-dark);
+    --text-body: var(--text-body-dark);
+    --text-muted: var(--text-muted-dark);
+    --text-faint: var(--text-faint-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --accent-text: var(--accent-text-dark);
+    --ink-surface: var(--ink-surface-dark);
+    --ink-surface-hover: var(--ink-surface-hover-dark);
+    --ink-foreground: var(--ink-foreground-dark);
+    --backdrop: var(--backdrop-dark);
+    --grid-dot: var(--grid-dot-dark);
+    --chart-compliant: var(--chart-compliant-dark);
+    --chart-attention: var(--chart-attention-dark);
+    --chart-review: var(--chart-review-dark);
+    --chart-critical: var(--chart-critical-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-mockup: var(--shadow-mockup-dark);
+  }
+
+  /* Modern CSS light-dark() resolution keyed off color-scheme */
+  @supports (color: light-dark(white, black)) {
+    --background: light-dark(var(--background-light), var(--background-dark));
+    --surface-card: light-dark(var(--surface-card-light), var(--surface-card-dark));
+    --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --surface-navy: light-dark(var(--surface-navy-light), var(--surface-navy-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
+    --text-body: light-dark(var(--text-body-light), var(--text-body-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --text-faint: light-dark(var(--text-faint-light), var(--text-faint-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+    --ink-surface: light-dark(var(--ink-surface-light), var(--ink-surface-dark));
+    --ink-surface-hover: light-dark(var(--ink-surface-hover-light), var(--ink-surface-hover-dark));
+    --ink-foreground: light-dark(var(--ink-foreground-light), var(--ink-foreground-dark));
+    --backdrop: light-dark(var(--backdrop-light), var(--backdrop-dark));
+    --grid-dot: light-dark(var(--grid-dot-light), var(--grid-dot-dark));
+    --chart-compliant: light-dark(var(--chart-compliant-light), var(--chart-compliant-dark));
+    --chart-attention: light-dark(var(--chart-attention-light), var(--chart-attention-dark));
+    --chart-review: light-dark(var(--chart-review-light), var(--chart-review-dark));
+    --chart-critical: light-dark(var(--chart-critical-light), var(--chart-critical-dark));
+    --shadow-card: var(--shadow-card-light);
+    --shadow-mockup: var(--shadow-mockup-light);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-mockup: var(--shadow-mockup-dark);
+  }
+
+  color-scheme: light dark;
+  accent-color: var(--accent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface-card);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-navy: var(--surface-navy);
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-ink: var(--ink-surface);
+  --color-ink-hover: var(--ink-surface-hover);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-backdrop: var(--backdrop);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle dot-grid background utility for technical enterprise surfaces */
+.bg-grid-slate {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Accessible focus-visible ring across interactive elements */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Layered surface elevation with forced-colors transparent border support */
+.surface-mockup {
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-mockup);
+}
+
+.surface-card-ring {
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-card);
+}
+
+/* Staged entrance animation (opacity-only under reduced motion) */
+@keyframes vulcan-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vulcan-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+}
+
+.animate-stagger-enter {
+  animation: vulcan-fade-in 300ms ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-stagger-enter {
+    animation-name: vulcan-fade-in-up;
+  }
+}
+
+/* Contextual icon cross-fade */
+@keyframes vulcan-icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.25);
+    filter: blur(4px);
+  }
+}
+
+.animate-icon-in {
+  animation: vulcan-fade-in 300ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-icon-in {
+    animation-name: vulcan-icon-in;
+  }
+}

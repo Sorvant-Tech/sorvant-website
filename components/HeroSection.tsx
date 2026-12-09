@@ -9,15 +9,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenDemo }: HeroSectionProps) {
-  const taglineSplitIndex = siteConfig.tagline.search(/,|\.\s/);
-  const taglineLead =
-    taglineSplitIndex >= 0
-      ? siteConfig.tagline.slice(0, taglineSplitIndex + 1)
-      : siteConfig.tagline;
-  const taglineContinuation =
-    taglineSplitIndex >= 0
-      ? siteConfig.tagline.slice(taglineSplitIndex + 1).trim()
-      : "";
+  const tagline = siteConfig.tagline
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-background pt-14 pb-20 sm:pt-20 sm:pb-24">
@@ -40,18 +32,17 @@ export function HeroSection({ onOpenDemo }: HeroSectionProps) {
           </div>
 
           <h1
-            className="animate-stagger-enter mt-6 text-balance text-4xl leading-[1.12] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[56px] lg:leading-[1.08]"
+            className="type-display animate-stagger-enter mt-6 text-foreground"
             style={{ animationDelay: "100ms" }}
           >
-            <span className="text-foreground">{taglineLead}</span>{" "}
-            <span className="text-muted">{taglineContinuation}</span>
+            <span className="text-foreground">{tagline}</span>
           </h1>
 
           <div
             className="animate-stagger-enter"
             style={{ animationDelay: "200ms" }}
           >
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-body sm:text-lg">
+            <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-body text-pretty sm:text-lg">
               {siteConfig.description}
             </p>
 

@@ -175,7 +175,7 @@
   --color-ink-foreground: var(--ink-foreground);
   --color-backdrop: var(--backdrop);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html {
@@ -193,6 +193,94 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   text-rendering: optimizeLegibility;
+}
+
+/*
+ * Shared type roles — one declaration per role so size, line-height,
+ * weight and tracking stay in sync wherever the role is used.
+ * Colour is intentionally not set here: it varies per section and
+ * remains a utility at the call site.
+ *
+ * Headings >= 24px use tracking-[-0.015em]; smaller headings and UI
+ * text carry no tight tracking. The BrandLogo wordmark is the single
+ * documented exception (see components/BrandLogo.tsx).
+ */
+@layer components {
+  /* Display h1: 36px / 48px (>=640px) / 56px (>=1024px) */
+  .type-display {
+    font-size: 2.25rem;
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Section h2: text-3xl / sm:text-4xl */
+  .type-section-heading {
+    font-size: 1.875rem;
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Eyebrow / overline */
+  .type-eyebrow {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Figure heading (ValueStrip only) */
+  .type-figure-heading {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Card / step heading — one size across Problem, HowItWorks,
+     Industry and Platform cards */
+  .type-card-heading {
+    font-size: 1rem;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  /* List heading (GhanaRegulatoryContext / AiIntelligenceSection) —
+     the smaller text-sm counterpart of the card heading */
+  .type-list-heading {
+    font-size: 0.875rem;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  /* Dialog title */
+  .type-dialog-title {
+    font-size: 1.125rem;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .type-display {
+      font-size: 3rem;
+    }
+
+    .type-section-heading {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .type-display {
+      font-size: 56px;
+      line-height: 1.08;
+    }
+  }
 }
 
 /* Subtle dot-grid background utility for technical enterprise surfaces */

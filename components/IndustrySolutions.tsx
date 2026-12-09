@@ -79,14 +79,15 @@ export function IndustrySolutions() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="w-full">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
+          <p className="type-eyebrow text-accent-text">
             Industry Solutions
           </p>
-          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            <span className="text-foreground">Six regulated sectors,</span>{" "}
-            <span className="text-muted">one register.</span>
+          <h2 className="type-section-heading mt-4 text-foreground">
+            <span className="text-foreground">
+              Six regulated sectors, one register.
+            </span>
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-body text-pretty">
             Your register only shows the obligations for your licences. Banks see
             BoG rules. Telcos see NCA rules. Mining firms see Minerals Commission
             rules.
@@ -105,7 +106,7 @@ export function IndustrySolutions() {
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-subtle text-foreground">
                     <Icon size={20} aria-hidden="true" />
                   </span>
-                  <h3 className="text-base font-semibold tracking-tight text-foreground">
+                  <h3 className="type-card-heading text-foreground">
                     {industry.name}
                   </h3>
                 </div>

@@ -59,25 +59,23 @@ export function ValueStrip() {
       className="border-b border-border bg-background py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Manifesto heading — bold lead clause, muted continuation,
-            following the Linear reference section. */}
+        {/* Manifesto heading — the muted continuation is demoted to a
+            paragraph below it so the heading stays to two lines on mobile. */}
         <div className="w-full">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
+          <p className="type-eyebrow text-accent-text">
             Why Sorvant
           </p>
           <h2
             id="value-strip-heading"
-            className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance sm:text-4xl"
+            className="type-section-heading mt-4 text-foreground"
           >
-            <span className="text-foreground">
-              Every regulation in one place.
-            </span>{" "}
-            <span className="text-muted">
-              Sorvant turns directives from BoG, SEC, NCA, DPC, CSA, and other
-              Ghanaian regulators into the obligations, tasks, and evidence your
-              team has to produce.
-            </span>
+            Every regulation in one place.
           </h2>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-body text-pretty">
+            Sorvant turns directives from BoG, SEC, NCA, DPC, CSA, and other
+            Ghanaian regulators into the obligations, tasks, and evidence your
+            team has to produce.
+          </p>
         </div>
 
         <ol className="mt-16 sm:mt-20">
@@ -91,10 +89,10 @@ export function ValueStrip() {
                 <p className="font-mono text-xs tracking-wider text-muted">
                   {figure}
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-balance text-foreground">
+                <h3 className="type-figure-heading mt-3 text-foreground">
                   {title}
                 </h3>
-                <p className="mt-3 max-w-md text-base leading-relaxed text-body">
+                <p className="mt-3 max-w-md text-base leading-relaxed text-body text-pretty">
                   {description}
                 </p>
               </div>
@@ -151,8 +149,12 @@ function SvgText({
   mono = false,
   spacing,
 }: SvgTextProps) {
+  // Sub-13-unit labels would render at ~5px on a 320px viewport
+  // (760-unit viewBox scaled down), so hide them below sm; the
+  // diagram shapes themselves stay.
   return (
     <text
+      className={size < 13 ? "hidden sm:block" : undefined}
       x={x}
       y={y}
       textAnchor={anchor}

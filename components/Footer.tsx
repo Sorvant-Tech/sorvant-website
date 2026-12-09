@@ -20,10 +20,10 @@ export function Footer({ onOpenDemo, onOpenSignIn }: FooterProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-8 rounded-2xl border border-border bg-surface p-8 sm:p-12 lg:flex-row lg:items-center">
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
+              <p className="type-eyebrow text-accent-text">
                 Enterprise Deployment
               </p>
-              <h2 className="mt-4 text-balance text-3xl leading-[1.12] font-semibold tracking-tight text-foreground sm:text-4xl">
+              <h2 className="type-section-heading mt-4 text-foreground">
                 <span className="text-foreground">
                   Tell us your licences.
                 </span>{" "}
@@ -31,7 +31,7 @@ export function Footer({ onOpenDemo, onOpenSignIn }: FooterProps) {
                   We will show you your register.
                 </span>
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-body text-pretty">
                 Price depends on your legal entities, the regulators you answer
                 to, and how many people use Sorvant. Book a demo and we will scope
                 it with you.
@@ -77,7 +77,7 @@ export function Footer({ onOpenDemo, onOpenSignIn }: FooterProps) {
 
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+                <h3 className="type-eyebrow text-white">
                   Platform
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm">
@@ -105,7 +105,7 @@ export function Footer({ onOpenDemo, onOpenSignIn }: FooterProps) {
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+                <h3 className="type-eyebrow text-white">
                   Coverage
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm">
@@ -133,7 +133,7 @@ export function Footer({ onOpenDemo, onOpenSignIn }: FooterProps) {
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+                <h3 className="type-eyebrow text-white">
                   Access
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm">
@@ -165,14 +165,14 @@ export function Footer({ onOpenDemo, onOpenSignIn }: FooterProps) {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs leading-relaxed text-slate-500 sm:flex-row sm:items-center">
             <p>
-              &copy; 2026 {siteConfig.brandName}. Built for Ghana&apos;s
+              &copy; 2026 {siteConfig.brandName}. Built for Ghana’s
               regulatory environment.
             </p>
             <p>
               Illustrative product preview. Regulatory applicability depends on your
-              organisation&apos;s licences and operations.
+              organisation’s licences and operations.
             </p>
           </div>
         </div>

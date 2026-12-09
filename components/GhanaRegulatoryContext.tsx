@@ -8,14 +8,15 @@ export function GhanaRegulatoryContext() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="w-full">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
+          <p className="type-eyebrow text-accent-text">
             Ghana Regulatory Context
           </p>
-          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-white sm:text-4xl">
-            <span className="text-white">The regulators</span>{" "}
-            <span className="text-muted">your organisation answers to.</span>
+          <h2 className="type-section-heading mt-4 text-white">
+            <span className="text-white">
+              The regulators your organisation answers to.
+            </span>
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-pretty text-slate-300">
             Sorvant tracks directives from the authorities that regulate Ghanaian
             businesses. Your register only includes the ones that apply to your
             licences and activities.
@@ -29,7 +30,7 @@ export function GhanaRegulatoryContext() {
               className="flex items-start justify-between gap-4 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-white/20 hover:bg-white/[0.05]"
             >
               <div>
-                <h3 className="text-sm font-medium text-white">
+                <h3 className="type-list-heading text-white">
                   {reg.name}
                   {reg.abbr.length <= 4 && !reg.name.includes(`(${reg.abbr})`)
                     ? ` (${reg.abbr})`
@@ -45,7 +46,7 @@ export function GhanaRegulatoryContext() {
         </div>
 
         <p className="mt-8 border-t border-white/10 pt-6 text-xs leading-relaxed text-slate-400">
-          Coverage depends on your organisation&apos;s activities and licences and on
+          Coverage depends on your organisation’s activities and licences and on
           the content available in Sorvant. Listing a regulator here does not mean
           Sorvant partners with it or connects to its systems.
         </p>

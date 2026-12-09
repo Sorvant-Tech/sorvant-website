@@ -5,6 +5,7 @@ import {
   CheckCircle,
   FileSearchIcon,
   Sparkle,
+  SparkleIcon,
   Tag,
   UserCheck,
   Warning,
@@ -55,16 +56,16 @@ export function AiIntelligenceSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="w-full">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-accent-text">
-            <Sparkle size={13} weight="fill" aria-hidden="true" />
+            <SparkleIcon size={13} weight="fill" aria-hidden="true" />
             <span>How Sorvant reads new regulations</span>
           </div>
 
-          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+          <h2 className="type-section-heading mt-4 text-foreground">
             <span className="text-foreground">Upload a directive.</span>{" "}
             <span className="text-muted">Get obligations back.</span>
           </h2>
 
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-body text-pretty">
             Sorvant reads the directive and returns draft obligations linked to
             the exact clause they came from. A compliance officer reviews each
             one and signs it off before it enters your register.
@@ -83,10 +84,10 @@ export function AiIntelligenceSection() {
                       <Icon size={18} aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="text-sm font-semibold text-foreground">
+                      <h3 className="type-list-heading text-foreground">
                         {cap.title}
                       </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-body">
+                      <p className="mt-1 max-w-md text-sm leading-relaxed text-body text-pretty">
                         {cap.description}
                       </p>
                     </div>
@@ -164,7 +165,7 @@ export function AiIntelligenceSection() {
                     Extracted Requirement
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-body">
-                    &quot;{item.extractedRequirement}&quot;
+                    “{item.extractedRequirement}”
                   </p>
                 </div>
 

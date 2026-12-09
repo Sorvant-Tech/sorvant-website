@@ -38,11 +38,11 @@ export function SignInDialog({ open, onOpenChange }: SignInDialogProps) {
                 <LockKey size={16} aria-hidden="true" />
               </span>
               <div>
-                <Dialog.Title className="text-lg font-semibold tracking-tight text-foreground">
+                <Dialog.Title className="type-dialog-title text-foreground">
                   Sign in to {siteConfig.brandName}
                 </Dialog.Title>
-                <Dialog.Description className="text-xs text-muted">
-                  Access your organisation&apos;s compliance workspace
+                <Dialog.Description className="text-xs leading-relaxed text-muted">
+                  Access your organisation’s compliance workspace
                 </Dialog.Description>
               </div>
             </div>
@@ -69,7 +69,7 @@ export function SignInDialog({ open, onOpenChange }: SignInDialogProps) {
                 value={workspace}
                 onChange={(e) => setWorkspace(e.target.value)}
                 placeholder="accrapay-gh"
-                className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-faint focus:border-accent focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground sm:text-sm placeholder:text-faint focus:border-accent focus:outline-none"
               />
             </div>
 
@@ -87,14 +87,14 @@ export function SignInDialog({ open, onOpenChange }: SignInDialogProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="compliance@organisation.com.gh"
-                className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-faint focus:border-accent focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground sm:text-sm placeholder:text-faint focus:border-accent focus:outline-none"
               />
             </div>
 
             {notice && (
               <p
                 role="status"
-                className="rounded-md border border-border bg-surface-subtle px-3 py-2 text-xs text-body"
+                className="rounded-md border border-border bg-surface-subtle px-3 py-2 text-xs leading-relaxed text-body"
               >
                 Sign-in with your workspace SSO is available for customers already set up with Sorvant. Use{" "}
                 <span className="font-medium text-foreground">Book a Demo</span> to request access.

@@ -46,11 +46,11 @@ export function DemoDialog({ open, onOpenChange }: DemoDialogProps) {
         <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-xl border border-border bg-surface p-6 shadow-xl transition-[transform,opacity] duration-150 ease-out data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:scale-95 motion-safe:data-[ending-style]:scale-95 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <Dialog.Title className="text-xl font-semibold tracking-tight text-foreground">
+              <Dialog.Title className="type-dialog-title text-foreground">
                 Book a {siteConfig.brandName} walkthrough
               </Dialog.Title>
               <Dialog.Description className="mt-1.5 text-sm leading-relaxed text-muted">
-                We will walk your team through Sorvant using your sector&apos;s regulators.
+                We will walk your team through Sorvant using your sector’s regulators.
               </Dialog.Description>
             </div>
             <Dialog.Close
@@ -66,7 +66,7 @@ export function DemoDialog({ open, onOpenChange }: DemoDialogProps) {
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-accent-text">
                 <CheckCircle size={22} weight="fill" aria-hidden="true" />
               </div>
-              <h3 className="mt-3 text-base font-semibold text-foreground">
+              <h3 className="type-card-heading mt-3 text-foreground">
                 Demo request received
               </h3>
               <p className="mt-1.5 text-sm text-body">
@@ -105,7 +105,7 @@ export function DemoDialog({ open, onOpenChange }: DemoDialogProps) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Ama Mensah"
-                    className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-faint focus:border-accent focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground sm:text-sm placeholder:text-faint focus:border-accent focus:outline-none"
                   />
                 </div>
                 <div>
@@ -122,7 +122,7 @@ export function DemoDialog({ open, onOpenChange }: DemoDialogProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="ama@organisation.com.gh"
-                    className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-faint focus:border-accent focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground sm:text-sm placeholder:text-faint focus:border-accent focus:outline-none"
                   />
                 </div>
               </div>
@@ -141,7 +141,7 @@ export function DemoDialog({ open, onOpenChange }: DemoDialogProps) {
                     value={organisation}
                     onChange={(e) => setOrganisation(e.target.value)}
                     placeholder="AccraPay Financial Services Ltd"
-                    className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-faint focus:border-accent focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground sm:text-sm placeholder:text-faint focus:border-accent focus:outline-none"
                   />
                 </div>
 
@@ -156,7 +156,7 @@ export function DemoDialog({ open, onOpenChange }: DemoDialogProps) {
                   id="demo-industry"
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
-                  className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
+                  className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground sm:text-sm focus:border-accent focus:outline-none"
                 >
                   {INDUSTRIES.map((item) => (
                     <option key={item} value={item}>
@@ -179,7 +179,7 @@ export function DemoDialog({ open, onOpenChange }: DemoDialogProps) {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g. BoG directives, DPC registration, audit evidence tracking"
-                  className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-faint focus:border-accent focus:outline-none"
+                  className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground sm:text-sm placeholder:text-faint focus:border-accent focus:outline-none"
                 />
               </div>
 

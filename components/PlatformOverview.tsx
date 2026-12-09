@@ -20,16 +20,15 @@ export function PlatformOverview() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="w-full">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
+          <p className="type-eyebrow text-accent-text">
             Platform Overview
           </p>
-          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+          <h2 className="type-section-heading mt-4 text-foreground">
             <span className="text-foreground">
-              One register for obligations,
-            </span>{" "}
-            <span className="text-muted">tasks, and evidence.</span>
+              One register for obligations, tasks, and evidence.
+            </span>
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-body text-pretty">
             Sorvant keeps the regulation, the obligation it creates, who owns the
             work, and the evidence together, so nothing lives in a separate
             spreadsheet.
@@ -48,7 +47,7 @@ export function PlatformOverview() {
                 <span className="font-semibold text-foreground">
                   Regulatory Library
                 </span>
-                <span className="rounded bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted ring-1 ring-border">
+                <span className="rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-muted ring-1 ring-border">
                   412 instruments
                 </span>
               </div>
@@ -57,7 +56,7 @@ export function PlatformOverview() {
                   <span className="truncate font-medium text-foreground">
                     BoG Cyber Directive
                   </span>
-                  <span className="ml-2 shrink-0 text-[10px] font-medium text-accent-text">
+                  <span className="ml-2 shrink-0 text-[11px] font-medium text-accent-text">
                     Active
                   </span>
                 </div>
@@ -65,7 +64,7 @@ export function PlatformOverview() {
                   <span className="truncate font-medium text-foreground">
                     Act 843 — Data Protection
                   </span>
-                  <span className="ml-2 shrink-0 text-[10px] font-medium text-muted">
+                  <span className="ml-2 shrink-0 text-[11px] font-medium text-muted">
                     Statute
                   </span>
                 </div>
@@ -81,17 +80,17 @@ export function PlatformOverview() {
           >
             <div className="rounded-lg border border-border bg-surface-subtle p-3 text-[11px]">
               <div className="flex items-center justify-between border-b border-border pb-2">
-                <span className="font-mono text-[10px] font-semibold text-accent-text">
+                <span className="font-mono text-[11px] font-semibold text-accent-text">
                   OBL-BOG-042
                 </span>
-                <span className="text-[10px] text-muted">
+                <span className="text-[11px] text-muted">
                   Sec. 14.2(b)
                 </span>
               </div>
               <p className="mt-2 font-medium text-foreground">
                 Notify BoG within 24 hours of material cyber incident
               </p>
-              <div className="mt-2.5 flex items-center gap-2 text-[10px] text-muted">
+              <div className="mt-2.5 flex items-center gap-2 text-[11px] text-muted">
                 <span className="rounded bg-surface px-1.5 py-0.5 ring-1 ring-border">
                   Owner: CISO
                 </span>
@@ -109,20 +108,20 @@ export function PlatformOverview() {
             description="Each requirement is checked against your licences, entities, and activities. Only the ones that apply enter your register."
           >
             <div className="rounded-lg border border-border bg-surface-subtle p-3 text-[11px]">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                 Your licences
               </div>
               <div className="mt-2 space-y-1.5">
                 <div className="flex items-center justify-between rounded bg-surface px-2.5 py-1.5 ring-1 ring-border">
                   <span className="text-body">Licence: DEMI (BoG)</span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-accent-text">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent-text">
                     <Check size={11} weight="bold" aria-hidden="true" />
                     Applies
                   </span>
                 </div>
                 <div className="flex items-center justify-between rounded bg-surface px-2.5 py-1.5 ring-1 ring-border">
                   <span className="text-body">Cross-border transfers</span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-foreground">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-foreground">
                     <CheckIcon size={11} weight="bold" aria-hidden="true" />
                     Applies
                   </span>
@@ -142,14 +141,14 @@ export function PlatformOverview() {
                 <span className="font-semibold text-foreground">
                   Remediation Queue
                 </span>
-                <span className="text-[10px] text-muted">3 active</span>
+                <span className="text-[11px] text-muted">3 active</span>
               </div>
               <div className="mt-2 space-y-1.5">
                 <div className="flex items-center justify-between rounded bg-surface px-2.5 py-1.5 ring-1 ring-border">
                   <span className="truncate text-foreground">
                     AML policy annual sign-off
                   </span>
-                  <span className="ml-2 shrink-0 rounded bg-accent/10 px-1.5 py-0.5 text-[10px] font-semibold text-accent-text">
+                  <span className="ml-2 shrink-0 rounded bg-accent/10 px-1.5 py-0.5 text-[11px] font-semibold text-accent-text">
                     In Progress
                   </span>
                 </div>
@@ -157,7 +156,7 @@ export function PlatformOverview() {
                   <span className="truncate text-foreground">
                     DPO registration filing
                   </span>
-                  <span className="ml-2 shrink-0 rounded bg-ink px-1.5 py-0.5 text-[10px] font-semibold text-ink-foreground">
+                  <span className="ml-2 shrink-0 rounded bg-ink px-1.5 py-0.5 text-[11px] font-semibold text-ink-foreground">
                     Due Soon
                   </span>
                 </div>
@@ -176,7 +175,7 @@ export function PlatformOverview() {
                 <span className="font-semibold text-foreground">
                   Linked Evidence
                 </span>
-                <span className="text-[10px] font-medium text-accent-text">
+                <span className="text-[11px] font-medium text-accent-text">
                   Verified
                 </span>
               </div>
@@ -190,7 +189,7 @@ export function PlatformOverview() {
                   <p className="truncate font-medium text-foreground">
                     Q4_Incident_Response_Drill_Log.pdf
                   </p>
-                  <p className="text-[10px] text-muted">
+                  <p className="text-[11px] text-muted">
                     Reviewed by Internal Audit · 04 Dec
                   </p>
                 </div>
@@ -209,7 +208,7 @@ export function PlatformOverview() {
                 <span className="font-semibold text-foreground">
                   Board Compliance Pack
                 </span>
-                <span className="font-mono text-[10px] font-semibold text-accent-text">
+                <span className="font-mono text-[11px] font-semibold text-accent-text">
                   92% ready
                 </span>
               </div>
@@ -220,7 +219,7 @@ export function PlatformOverview() {
                 <div className="h-9 flex-1 rounded-xs bg-accent" />
                 <div className="h-10 flex-1 rounded-xs bg-ink" />
               </div>
-              <p className="mt-2 text-[10px] text-muted">
+              <p className="mt-2 text-[11px] text-muted">
                 Full audit history, exported per regulator
               </p>
             </div>
@@ -245,15 +244,15 @@ function FeatureCard({
   children,
 }: FeatureCardProps) {
   return (
-    <div className="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors hover:border-border-strong">
+    <div className="flex min-w-0 flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors hover:border-border-strong">
       <div>
         <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface-subtle text-accent-text">
           <Icon size={20} aria-hidden="true" />
         </span>
-        <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
+        <h3 className="type-card-heading mt-4 text-foreground">
           {title}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-body">
+        <p className="mt-2 text-sm leading-relaxed text-body text-pretty">
           {description}
         </p>
       </div>

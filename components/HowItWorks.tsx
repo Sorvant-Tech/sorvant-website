@@ -39,14 +39,15 @@ export function HowItWorks() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="w-full">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
+          <p className="type-eyebrow text-accent-text">
             Operating Workflow
           </p>
-          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            <span className="text-foreground">How a directive becomes</span>{" "}
-            <span className="text-muted">a finished task.</span>
+          <h2 className="type-section-heading mt-4 text-foreground">
+            <span className="text-foreground">
+              How a directive becomes a finished task.
+            </span>
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-body text-pretty">
             Sorvant takes a directive and, in five steps, turns it into owned
             tasks with dates and an audit record.
           </p>
@@ -83,10 +84,10 @@ export function HowItWorks() {
                 </div>
 
                 <div className="pt-1 lg:pt-0">
-                  <h3 className="text-base font-semibold tracking-tight text-foreground">
+                  <h3 className="type-card-heading text-foreground">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-body">
+                  <p className="mt-1.5 max-w-md text-sm leading-relaxed text-body text-pretty">
                     {item.description}
                   </p>
                 </div>

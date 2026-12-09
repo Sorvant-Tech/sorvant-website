@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.brandName} — Regulatory Compliance Operating System for Ghana`,
+  title: `${siteConfig.brandName} — Regulatory Compliance Software for Ghana`,
   description: siteConfig.description,
 };
 

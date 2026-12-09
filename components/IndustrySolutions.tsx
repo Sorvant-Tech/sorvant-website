@@ -66,7 +66,7 @@ const INDUSTRIES = [
       "Manufacturers",
       "Food processing businesses",
       "Logistics companies",
-      "Other compliance-intensive organisations",
+      "Other regulated businesses",
     ],
   },
 ];
@@ -78,17 +78,18 @@ export function IndustrySolutions() {
       className="border-b border-border bg-surface-subtle py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="w-full">
           <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
             Industry Solutions
           </p>
-          <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            One compliance platform. Multiple industries.
+          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+            <span className="text-foreground">Six regulated sectors,</span>{" "}
+            <span className="text-muted">one register.</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-body">
-            Designed to support diverse regulatory environments through configurable
-            industry and regulatory content packs tailored to your organisation&apos;s
-            licences and operations.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+            Your register only shows the obligations for your licences. Banks see
+            BoG rules. Telcos see NCA rules. Mining firms see Minerals Commission
+            rules.
           </p>
         </div>
 

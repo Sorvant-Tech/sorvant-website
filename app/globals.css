@@ -261,3 +261,58 @@ body {
     animation-name: vulcan-icon-in;
   }
 }
+
+/* ValueStrip illustration connection flow
+   A single short pulse travels along each connector (pathLength=100 makes
+   the dash a travelling segment). Constant speed, so linear; 3.6s per
+   traverse keeps it ambient rather than attention-seeking. The pulse
+   elements render nothing under reduced motion, leaving the static
+   drawing exactly as designed. */
+@keyframes vulcan-illustration-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.illustration-flow {
+  opacity: 0;
+  stroke-dasharray: 5 95;
+}
+
+/* Destination ring: expands and fades, then rests invisible for the
+   remainder of the cycle so it reads as an occasional ping, not a pulse
+   alarm. --halo-end is set inline per figure to suit the ring's size. */
+@keyframes vulcan-illustration-halo {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  55% {
+    transform: scale(var(--halo-end, 1.7));
+    opacity: 0;
+  }
+  100% {
+    transform: scale(var(--halo-end, 1.7));
+    opacity: 0;
+  }
+}
+
+.illustration-halo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .illustration-flow {
+    opacity: 1;
+    animation: vulcan-illustration-flow 3.6s linear infinite;
+  }
+
+  .illustration-halo {
+    animation: vulcan-illustration-halo 3.6s ease-out infinite;
+  }
+}

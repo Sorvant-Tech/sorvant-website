@@ -111,7 +111,7 @@ Headline:
 
 Supporting text:
 
-"One intelligent platform to understand your regulatory obligations, manage compliance activities, and stay audit-ready. Built for organisations operating in Ghana's evolving regulatory landscape."
+"See every regulation that applies to you, every obligation it creates, and the evidence each one needs, in one place. Built for organisations in Ghana regulated by BoG, SEC, NCA, DPC, and CSA."
 
 Primary CTA:
 "Book a Demo"
@@ -121,7 +121,7 @@ Secondary CTA:
 
 Add a small credibility statement:
 
-"Built for regulated and compliance-intensive organisations in Ghana."
+"For regulated organisations in Ghana: banks, telcos, energy, mining, and more."
 
 #### Hero visual
 
@@ -194,16 +194,16 @@ Headline:
 Explain the problems organisations face:
 
 1. Regulatory complexity
-   - Regulations are spread across multiple regulators, instruments, directives, and guidelines.
+   - Directives and circulars come from BoG, SEC, NCA, DPC, CSA, and other regulators, each in its own format.
 
 2. Unclear applicability
-   - Organisations struggle to determine which requirements apply to their specific licences, activities, and operations.
+   - You have to work out which requirements apply to your licences and activities yourself.
 
 3. Fragmented compliance operations
-   - Obligations, owners, remediation tasks, and evidence are often managed in disconnected systems.
+   - Obligations live in one spreadsheet, tasks in email, and evidence in shared drives. Nobody can see the full picture.
 
 4. Limited visibility
-   - Management teams lack a reliable view of compliance status, outstanding actions, and regulatory exposure.
+   - Leadership cannot see, in one place, what is compliant, what is late, and what is still open.
 
 Use a clean four-card layout with subtle icons.
 
@@ -211,7 +211,7 @@ Use a clean four-card layout with subtle icons.
 
 Headline:
 
-**Everything you need to manage regulatory compliance.**
+**One register for obligations, tasks, and evidence.**
 
 Create six feature cards:
 
@@ -305,7 +305,7 @@ Create cards for:
   - Manufacturers
   - Food processing businesses
   - Logistics companies
-  - Other compliance-intensive organisations
+  - Other regulated businesses
 
 Use simple industry icons and clean cards.
 
@@ -317,11 +317,11 @@ Create a distinctive section highlighting the platform's Ghana-first positioning
 
 Headline:
 
-**Designed for Ghana's regulatory landscape.**
+**The regulators your organisation answers to.**
 
 Supporting text:
 
-"Manage regulatory requirements across the different authorities that oversee Ghanaian businesses and institutions."
+"Sorvant tracks directives from the authorities that regulate Ghanaian businesses. Your register only includes the ones that apply to your licences and activities."
 
 Display regulator names in a clean grid:
 
@@ -341,15 +341,15 @@ Use text-based regulator names or restrained typographic treatments. Avoid inven
 
 Add a disclaimer that regulatory coverage and applicability depend on the organisation's activities and the supported content available on the platform.
 
-### I. AI-Powered Intelligence Section
+### I. Document Review Section
 
 Headline:
 
-**Regulatory intelligence, accelerated by AI.**
+**Upload a directive. Get obligations back.**
 
 Supporting text:
 
-"Use AI-assisted analysis to turn complex regulatory documents into structured, traceable compliance information—with human review and approval built into the process."
+"Sorvant reads the directive and returns draft obligations linked to the exact clause they came from. A compliance officer reviews each one and signs it off before it enters your register."
 
 Show a realistic interface mockup with:
 
@@ -357,11 +357,11 @@ Show a realistic interface mockup with:
 - Extracted requirement
 - Source reference
 - Suggested obligation
-- AI confidence indicator
+- Match score indicator
 - Reviewer status
 - Approve / Request Changes actions
 
 Explain three capabilities:
 
-- Document analysis and obligation extraction
-- Regulatory requirement classification
+- From directive to draft obligations
+- Tagged by regulator, deadline, and owner

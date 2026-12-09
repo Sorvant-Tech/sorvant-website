@@ -11,25 +11,25 @@ const PROBLEMS = [
   {
     title: "Regulatory complexity",
     description:
-      "Regulations are spread across multiple regulators, instruments, directives, and guidelines.",
+      "Directives and circulars come from BoG, SEC, NCA, DPC, CSA, and other regulators, each in its own format.",
     icon: Stack,
   },
   {
     title: "Unclear applicability",
     description:
-      "Organisations struggle to determine which requirements apply to their specific licences, activities, and operations.",
+      "You have to work out which requirements apply to your licences and activities yourself.",
     icon: Question,
   },
   {
     title: "Fragmented compliance operations",
     description:
-      "Obligations, owners, remediation tasks, and evidence are often managed in disconnected systems.",
+      "Obligations live in one spreadsheet, tasks in email, and evidence in shared drives. Nobody can see the full picture.",
     icon: GitFork,
   },
   {
     title: "Limited visibility",
     description:
-      "Management teams lack a reliable view of compliance status, outstanding actions, and regulatory exposure.",
+      "Leadership cannot see, in one place, what is compliant, what is late, and what is still open.",
     icon: EyeSlash,
   },
 ];
@@ -38,16 +38,22 @@ export function ProblemSection() {
   return (
     <section className="border-b border-border bg-background py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="w-full">
           <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
             The Compliance Gap
           </p>
-          <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Compliance shouldn&apos;t be managed across disconnected spreadsheets.
+          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+            <span className="text-foreground">
+              Compliance shouldn&apos;t be managed
+            </span>{" "}
+            <span className="text-muted">
+              across disconnected spreadsheets.
+            </span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-body">
-            As regulatory expectations tighten across Ghana&apos;s financial, communications,
-            energy, and industrial sectors, manual tracking creates blind spots before audits.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+            When BoG, NCA, the Energy Commission, and other regulators expect more
+            each year, tracking obligations in spreadsheets means missed deadlines
+            and surprises at audit time.
           </p>
         </div>
 

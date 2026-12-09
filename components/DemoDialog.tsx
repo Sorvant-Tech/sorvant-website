@@ -50,7 +50,7 @@ export function DemoDialog({ open, onOpenChange }: DemoDialogProps) {
                 Book a {siteConfig.brandName} walkthrough
               </Dialog.Title>
               <Dialog.Description className="mt-1.5 text-sm leading-relaxed text-muted">
-                Schedule a tailored session for your compliance, legal, or risk team.
+                We will walk your team through Sorvant using your sector&apos;s regulators.
               </Dialog.Description>
             </div>
             <Dialog.Close
@@ -70,11 +70,11 @@ export function DemoDialog({ open, onOpenChange }: DemoDialogProps) {
                 Demo request received
               </h3>
               <p className="mt-1.5 text-sm text-body">
-                Thank you, {fullName || "there"}. Our enterprise team will reach out to{" "}
+                Thank you, {fullName || "there"}. We will email{" "}
                 <span className="font-medium text-foreground">
                   {email || "your work email"}
                 </span>{" "}
-                to coordinate a walkthrough for{" "}
+                to arrange a walkthrough for{" "}
                 <span className="font-medium text-foreground">
                   {organisation || "your organisation"}
                 </span>

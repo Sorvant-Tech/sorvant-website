@@ -13,21 +13,21 @@ import { AI_REVIEW_ITEMS } from "@/data/mockData";
 
 const CAPABILITIES = [
   {
-    title: "Document analysis and obligation extraction",
+    title: "From directive to draft obligations",
     description:
-      "Parse lengthy directives, statutes, and circulars into discrete, actionable obligation statements linked back to exact clauses.",
+      "Reads long directives, statutes, and circulars and returns one obligation per clause, with a link to the source text.",
     icon: FileSearchIcon,
   },
   {
-    title: "Regulatory requirement classification",
+    title: "Tagged by regulator, deadline, and owner",
     description:
-      "Categorise obligations by risk domain, sector, reporting cadence, and functional owner to accelerate applicability mapping.",
+      "Tags each obligation by regulator, sector, deadline, and owner, so you can see what applies to which entity.",
     icon: Tag,
   },
   {
-    title: "Human-in-the-loop review and approval",
+    title: "A person reviews every obligation first",
     description:
-      "Every AI-suggested obligation enters a structured review queue so compliance officers verify, refine, and sign off before publication.",
+      "Nothing goes live on its own. Each draft obligation waits in a review queue until a compliance officer checks it and signs it off.",
     icon: UserCheck,
   },
 ];
@@ -53,25 +53,28 @@ export function AiIntelligenceSection() {
   return (
     <section className="border-b border-border bg-background py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Copy + Three Capabilities */}
+        <div className="w-full">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-accent-text">
+            <Sparkle size={13} weight="fill" aria-hidden="true" />
+            <span>How Sorvant reads new regulations</span>
+          </div>
+
+          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+            <span className="text-foreground">Upload a directive.</span>{" "}
+            <span className="text-muted">Get obligations back.</span>
+          </h2>
+
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+            Sorvant reads the directive and returns draft obligations linked to
+            the exact clause they came from. A compliance officer reviews each
+            one and signs it off before it enters your register.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Three Capabilities */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-accent-text">
-              <Sparkle size={13} weight="fill" aria-hidden="true" />
-              <span>AI-Assisted Compliance</span>
-            </div>
-
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Regulatory intelligence, accelerated by AI.
-            </h2>
-
-            <p className="mt-4 text-base leading-relaxed text-body">
-              Use AI-assisted analysis to turn complex regulatory documents into
-              structured, traceable compliance information—with human review and approval
-              built into the process.
-            </p>
-
-            <div className="mt-8 space-y-6">
+            <div className="space-y-6">
               {CAPABILITIES.map((cap) => {
                 const Icon = cap.icon;
                 return (
@@ -103,7 +106,7 @@ export function AiIntelligenceSection() {
                     Extraction Review Queue
                   </span>
                   <span className="rounded bg-surface px-2 py-0.5 font-mono text-[11px] text-muted ring-1 ring-border">
-                    Human-in-the-loop
+                    Human review required
                   </span>
                 </div>
 
@@ -127,7 +130,7 @@ export function AiIntelligenceSection() {
 
               {/* Mockup Body */}
               <div className="space-y-4 p-5 sm:p-6">
-                {/* Document & Confidence Row */}
+                {/* Document & Match Row */}
                 <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <p className="text-[11px] font-medium uppercase tracking-wider text-muted">
@@ -144,7 +147,7 @@ export function AiIntelligenceSection() {
                   <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-2.5 py-1 text-xs font-medium text-foreground">
                       <span className="h-2 w-2 rounded-full bg-accent" />
-                      AI Confidence:{" "}
+                      Match score:{" "}
                       <span className="font-mono font-semibold text-accent-text">
                         {item.confidence}%
                       </span>
@@ -161,7 +164,7 @@ export function AiIntelligenceSection() {
                     Extracted Requirement
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-body">
-                    &ldquo;{item.extractedRequirement}&rdquo;
+                    &quot;{item.extractedRequirement}&quot;
                   </p>
                 </div>
 

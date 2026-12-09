@@ -7,16 +7,18 @@ export function GhanaRegulatoryContext() {
       className="border-b border-border bg-surface-navy py-20 text-white sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="w-full">
           <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
             Ghana Regulatory Context
           </p>
-          <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Designed for Ghana&apos;s regulatory landscape.
+          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-white sm:text-4xl">
+            <span className="text-white">The regulators</span>{" "}
+            <span className="text-muted">your organisation answers to.</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-300">
-            Manage regulatory requirements across the different authorities that oversee
-            Ghanaian businesses and institutions.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+            Sorvant tracks directives from the authorities that regulate Ghanaian
+            businesses. Your register only includes the ones that apply to your
+            licences and activities.
           </p>
         </div>
 
@@ -43,10 +45,9 @@ export function GhanaRegulatoryContext() {
         </div>
 
         <p className="mt-8 border-t border-white/10 pt-6 text-xs leading-relaxed text-slate-400">
-          Note: Regulatory coverage and applicability depend on the organisation&apos;s
-          activities, licences, and the supported content available on the platform. Listing
-          an authority does not imply an official partnership, endorsement, or direct
-          regulatory system integration.
+          Coverage depends on your organisation&apos;s activities and licences and on
+          the content available in Sorvant. Listing a regulator here does not mean
+          Sorvant partners with it or connects to its systems.
         </p>
       </div>
     </section>

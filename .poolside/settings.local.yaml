@@ -1,0 +1,36 @@
+tools:
+    shell:
+        allow:
+            - grep *
+            - head
+            - ls *
+            - echo *
+            - cat *
+            - head *
+            - find *
+            - wc *
+            - npx tsc *
+            - npx eslint *
+            - npm run *
+            - tail *
+            - which sips convert magick *
+            - sips *
+            - ffmpeg *
+            - '"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" *'
+            - '"$SHELLBIN" *'
+            - git status *
+            - git log *
+            - which playwright *
+            - curl *
+            - python3 *
+            - sort
+            - git diff *
+            - cp *
+            - pkill *
+            - lsof *
+            - xargs *
+            - sleep 1
+paths:
+    allow:
+        - path: /var/folders/q0/_6vt1s295xzbfn_ytgv4rg9w0000gn/T/**
+        - path: /tmp/**

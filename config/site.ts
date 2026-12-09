@@ -22,7 +22,7 @@ export const siteConfig: SiteConfig = {
   tagline: "Regulatory compliance, under control.",
   // tagline: "See what matters. Stay in control.",
   description:
-    "One intelligent platform to understand your regulatory obligations, manage compliance activities, and stay audit-ready. Built for organisations operating in Ghana's evolving regulatory landscape.",
+    "See every regulation that applies to you, every obligation it creates, and the evidence each one needs, in one place. Built for organisations in Ghana regulated by BoG, SEC, NCA, DPC, and CSA.",
   primaryCta: "Book a Demo",
   secondaryCta: "Explore the Platform",
   signInLabel: "Sign in",

@@ -19,17 +19,22 @@ export function Footer({ onOpenDemo, onOpenSignIn }: FooterProps) {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-8 rounded-2xl border border-border bg-surface p-8 sm:p-12 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
+            <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
                 Enterprise Deployment
               </p>
-              <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                Bring regulatory compliance under one operating system.
+              <h2 className="mt-4 text-balance text-3xl leading-[1.12] font-semibold tracking-tight text-foreground sm:text-4xl">
+                <span className="text-foreground">
+                  Tell us your licences.
+                </span>{" "}
+                <span className="text-muted">
+                  We will show you your register.
+                </span>
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-body">
-                Pricing is structured around your legal entities, applicable regulatory
-                content packs, and compliance team size. Speak with our team for a tailored
-                assessment.
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+                Price depends on your legal entities, the regulators you answer
+                to, and how many people use Sorvant. Book a demo and we will scope
+                it with you.
               </p>
             </div>
 
@@ -65,8 +70,8 @@ export function Footer({ onOpenDemo, onOpenSignIn }: FooterProps) {
             <div className="md:col-span-5">
               <BrandLogo variant="dark" />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-                Enterprise regulatory compliance management for organisations operating in
-                Ghana&apos;s regulated industries.
+                Regulatory compliance software built for Ghana: registers, tasks,
+                and evidence scoped to your licences.
               </p>
             </div>
 

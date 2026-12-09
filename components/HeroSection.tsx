@@ -9,6 +9,16 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenDemo }: HeroSectionProps) {
+  const taglineSplitIndex = siteConfig.tagline.search(/,|\.\s/);
+  const taglineLead =
+    taglineSplitIndex >= 0
+      ? siteConfig.tagline.slice(0, taglineSplitIndex + 1)
+      : siteConfig.tagline;
+  const taglineContinuation =
+    taglineSplitIndex >= 0
+      ? siteConfig.tagline.slice(taglineSplitIndex + 1).trim()
+      : "";
+
   return (
     <section className="relative overflow-hidden border-b border-border bg-background pt-14 pb-20 sm:pt-20 sm:pb-24">
       {/* Subtle architectural grid backdrop */}
@@ -18,7 +28,7 @@ export function HeroSection({ onOpenDemo }: HeroSectionProps) {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="w-full text-center">
           <div className="animate-stagger-enter inline-flex items-center gap-2 rounded-full border border-border bg-surface-subtle px-3.5 py-1 text-xs font-medium text-body">
             <ShieldCheckIcon
               size={14}
@@ -26,14 +36,15 @@ export function HeroSection({ onOpenDemo }: HeroSectionProps) {
               className="text-accent-text"
               aria-hidden="true"
             />
-            <span>Built for regulated and compliance-intensive organisations in Ghana.</span>
+            <span>For regulated organisations in Ghana: banks, telcos, energy, mining, and more.</span>
           </div>
 
           <h1
-            className="animate-stagger-enter mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[56px] lg:leading-[1.08]"
+            className="animate-stagger-enter mt-6 text-balance text-4xl leading-[1.12] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[56px] lg:leading-[1.08]"
             style={{ animationDelay: "100ms" }}
           >
-            {siteConfig.tagline}
+            <span className="text-foreground">{taglineLead}</span>{" "}
+            <span className="text-muted">{taglineContinuation}</span>
           </h1>
 
           <div

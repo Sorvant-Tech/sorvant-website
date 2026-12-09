@@ -96,8 +96,8 @@ export function SignInDialog({ open, onOpenChange }: SignInDialogProps) {
                 role="status"
                 className="rounded-md border border-border bg-surface-subtle px-3 py-2 text-xs text-body"
               >
-                Workspace SSO sign-in is provisioned for onboarded enterprise customers. Use{" "}
-                <span className="font-medium text-foreground">Book a Demo</span> to request sandbox access.
+                Sign-in with your workspace SSO is available for customers already set up with Sorvant. Use{" "}
+                <span className="font-medium text-foreground">Book a Demo</span> to request access.
               </p>
             )}
 

@@ -3,31 +3,31 @@ const WORKFLOW_STEPS = [
     step: "01",
     title: "Discover",
     description:
-      "Regulatory instruments and requirements are added to the central regulatory library.",
+      "Sorvant loads directives, circulars, and guidelines from your regulators into one library.",
   },
   {
     step: "02",
     title: "Analyse",
     description:
-      "Requirements are structured into traceable regulatory obligations.",
+      "Sorvant splits each instrument into single obligations, each linked to its clause.",
   },
   {
     step: "03",
     title: "Assess",
     description:
-      "Determine which obligations apply to each organisation and legal entity.",
+      "You check which licences and entities each obligation applies to.",
   },
   {
     step: "04",
     title: "Act",
     description:
-      "Assign owners, create remediation tasks, and track progress.",
+      "Owners get tasks with due dates. Sorvant tracks what is done and what is late.",
   },
   {
     step: "05",
     title: "Evidence",
     description:
-      "Maintain supporting documentation and demonstrate compliance.",
+      "You file the policy, log, or sign-off that proves each obligation is met.",
   },
 ];
 
@@ -38,16 +38,17 @@ export function HowItWorks() {
       className="border-b border-border bg-background py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="w-full">
           <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
             Operating Workflow
           </p>
-          <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            From regulation to action.
+          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+            <span className="text-foreground">How a directive becomes</span>{" "}
+            <span className="text-muted">a finished task.</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-body">
-            A repeatable five-stage lifecycle that turns dense legal instruments into
-            accountable operational tasks and verifiable audit records.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+            Sorvant takes a directive and, in five steps, turns it into owned
+            tasks with dates and an audit record.
           </p>
         </div>
 

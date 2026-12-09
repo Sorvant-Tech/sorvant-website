@@ -19,16 +19,20 @@ export function PlatformOverview() {
       className="border-b border-border bg-surface-subtle py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="w-full">
           <p className="text-xs font-semibold uppercase tracking-wider text-accent-text">
             Platform Overview
           </p>
-          <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Everything you need to manage regulatory compliance.
+          <h2 className="mt-4 text-4xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+            <span className="text-foreground">
+              One register for obligations,
+            </span>{" "}
+            <span className="text-muted">tasks, and evidence.</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-body">
-            A unified operating system connecting regulatory texts, applicability rules,
-            remediation workflows, and audit evidence in one traceable workspace.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+            Sorvant keeps the regulation, the obligation it creates, who owns the
+            work, and the evidence together, so nothing lives in a separate
+            spreadsheet.
           </p>
         </div>
 
@@ -36,8 +40,8 @@ export function PlatformOverview() {
           {/* 1. Regulatory Intelligence */}
           <FeatureCard
             icon={BooksIcon}
-            title="Regulatory Intelligence"
-            description="Maintain a structured library of regulatory instruments, requirements, circulars, directives, and guidelines."
+            title="Regulatory Library"
+            description="Every directive, circular, and guideline from your regulators, kept in one searchable library."
           >
             <div className="rounded-lg border border-border bg-surface-subtle p-3 text-[11px]">
               <div className="flex items-center justify-between border-b border-border pb-2">
@@ -73,7 +77,7 @@ export function PlatformOverview() {
           <FeatureCard
             icon={ClipboardTextIcon}
             title="Obligation Management"
-            description="Convert regulatory requirements into a structured compliance register with traceable sources."
+            description="Each requirement becomes a register entry with its source clause attached, so anyone can check where it came from."
           >
             <div className="rounded-lg border border-border bg-surface-subtle p-3 text-[11px]">
               <div className="flex items-center justify-between border-b border-border pb-2">
@@ -92,7 +96,7 @@ export function PlatformOverview() {
                   Owner: CISO
                 </span>
                 <span className="rounded bg-surface px-1.5 py-0.5 ring-1 ring-border">
-                  Traceable source
+                  Source clause attached
                 </span>
               </div>
             </div>
@@ -102,11 +106,11 @@ export function PlatformOverview() {
           <FeatureCard
             icon={SlidersHorizontalIcon}
             title="Applicability Assessment"
-            description="Evaluate requirements against an organisation's industries, legal entities, licences, activities, and operations."
+            description="Each requirement is checked against your licences, entities, and activities. Only the ones that apply enter your register."
           >
             <div className="rounded-lg border border-border bg-surface-subtle p-3 text-[11px]">
               <div className="text-[10px] font-semibold uppercase tracking-wider text-muted">
-                Entity Scoping
+                Your licences
               </div>
               <div className="mt-2 space-y-1.5">
                 <div className="flex items-center justify-between rounded bg-surface px-2.5 py-1.5 ring-1 ring-border">
@@ -131,7 +135,7 @@ export function PlatformOverview() {
           <FeatureCard
             icon={ListChecksIcon}
             title="Compliance Operations"
-            description="Assign responsibilities, track remediation tasks, monitor deadlines, and manage compliance activities."
+            description="Every obligation gets an owner and a due date. You track the work until it is done."
           >
             <div className="rounded-lg border border-border bg-surface-subtle p-3 text-[11px]">
               <div className="flex items-center justify-between border-b border-border pb-2">
@@ -165,7 +169,7 @@ export function PlatformOverview() {
           <FeatureCard
             icon={FolderOpenIcon}
             title="Evidence Management"
-            description="Collect, organise, review, and maintain evidence linked to specific obligations and compliance activities."
+            description="Policies, logs, and sign-offs are filed against the obligation they support."
           >
             <div className="rounded-lg border border-border bg-surface-subtle p-3 text-[11px]">
               <div className="flex items-center justify-between border-b border-border pb-2">
@@ -198,7 +202,7 @@ export function PlatformOverview() {
           <FeatureCard
             icon={ChartLineUpIcon}
             title="Reporting & Audit Readiness"
-            description="Generate management visibility through compliance dashboards, status reports, and traceable audit histories."
+            description="Dashboards show what is compliant, what is late, and what still needs review. Export the full history for an audit."
           >
             <div className="rounded-lg border border-border bg-surface-subtle p-3 text-[11px]">
               <div className="flex items-center justify-between">
@@ -217,7 +221,7 @@ export function PlatformOverview() {
                 <div className="h-10 flex-1 rounded-xs bg-ink" />
               </div>
               <p className="mt-2 text-[10px] text-muted">
-                Full immutable audit trail exported per regulator
+                Full audit history, exported per regulator
               </p>
             </div>
           </FeatureCard>

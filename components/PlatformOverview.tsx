@@ -1,14 +1,15 @@
 "use client";
 
 import {
-  Books,
-  ChartLineUp,
+  BooksIcon,
+  ChartLineUpIcon,
   Check,
-  ClipboardText,
-  FilePdf,
-  FolderOpen,
-  ListChecks,
-  SlidersHorizontal,
+  CheckIcon,
+  ClipboardTextIcon,
+  FilePdfIcon,
+  FolderOpenIcon,
+  ListChecksIcon,
+  SlidersHorizontalIcon,
 } from "@phosphor-icons/react";
 
 export function PlatformOverview() {
@@ -34,7 +35,7 @@ export function PlatformOverview() {
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* 1. Regulatory Intelligence */}
           <FeatureCard
-            icon={Books}
+            icon={BooksIcon}
             title="Regulatory Intelligence"
             description="Maintain a structured library of regulatory instruments, requirements, circulars, directives, and guidelines."
           >
@@ -70,7 +71,7 @@ export function PlatformOverview() {
 
           {/* 2. Obligation Management */}
           <FeatureCard
-            icon={ClipboardText}
+            icon={ClipboardTextIcon}
             title="Obligation Management"
             description="Convert regulatory requirements into a structured compliance register with traceable sources."
           >
@@ -99,7 +100,7 @@ export function PlatformOverview() {
 
           {/* 3. Applicability Assessment */}
           <FeatureCard
-            icon={SlidersHorizontal}
+            icon={SlidersHorizontalIcon}
             title="Applicability Assessment"
             description="Evaluate requirements against an organisation's industries, legal entities, licences, activities, and operations."
           >
@@ -118,7 +119,7 @@ export function PlatformOverview() {
                 <div className="flex items-center justify-between rounded bg-surface px-2.5 py-1.5 ring-1 ring-border">
                   <span className="text-body">Cross-border transfers</span>
                   <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-foreground">
-                    <Check size={11} weight="bold" aria-hidden="true" />
+                    <CheckIcon size={11} weight="bold" aria-hidden="true" />
                     Applies
                   </span>
                 </div>
@@ -128,7 +129,7 @@ export function PlatformOverview() {
 
           {/* 4. Compliance Operations */}
           <FeatureCard
-            icon={ListChecks}
+            icon={ListChecksIcon}
             title="Compliance Operations"
             description="Assign responsibilities, track remediation tasks, monitor deadlines, and manage compliance activities."
           >
@@ -162,7 +163,7 @@ export function PlatformOverview() {
 
           {/* 5. Evidence Management */}
           <FeatureCard
-            icon={FolderOpen}
+            icon={FolderOpenIcon}
             title="Evidence Management"
             description="Collect, organise, review, and maintain evidence linked to specific obligations and compliance activities."
           >
@@ -176,7 +177,7 @@ export function PlatformOverview() {
                 </span>
               </div>
               <div className="mt-2 flex items-center gap-2.5 rounded bg-surface p-2 ring-1 ring-border">
-                <FilePdf
+                <FilePdfIcon
                   size={18}
                   className="shrink-0 text-foreground"
                   aria-hidden="true"
@@ -195,7 +196,7 @@ export function PlatformOverview() {
 
           {/* 6. Reporting & Audit Readiness */}
           <FeatureCard
-            icon={ChartLineUp}
+            icon={ChartLineUpIcon}
             title="Reporting & Audit Readiness"
             description="Generate management visibility through compliance dashboards, status reports, and traceable audit histories."
           >

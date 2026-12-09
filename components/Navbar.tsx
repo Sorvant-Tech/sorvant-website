@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
-import { List, X } from "@phosphor-icons/react";
+import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { siteConfig } from "@/config/site";
 import { BrandLogo } from "./BrandLogo";
 
@@ -57,12 +57,12 @@ export function Navbar({ onOpenDemo, onOpenSignIn }: NavbarProps) {
               aria-label="Open navigation menu"
               className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-foreground transition-colors hover:bg-surface-subtle"
             >
-              <List size={20} aria-hidden="true" />
+              <ListIcon size={20} aria-hidden="true" />
             </Dialog.Trigger>
 
             <Dialog.Portal>
-              <Dialog.Backdrop className="fixed inset-0 z-50 bg-backdrop/50 backdrop-blur-[1px] transition-opacity duration-150 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
-              <Dialog.Popup className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col overflow-y-auto overscroll-contain border-l border-border bg-surface p-6 shadow-xl transition-[transform,opacity] duration-200 ease-out data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-x-full motion-safe:data-[ending-style]:translate-x-full">
+              <Dialog.Backdrop className="fixed inset-0 z-50 bg-backdrop/50 backdrop-blur-[1px] transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0" />
+              <Dialog.Popup className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col overflow-y-auto overscroll-contain border-l border-border bg-surface p-6 shadow-xl transition-[transform,opacity] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:translate-x-full motion-safe:data-ending-style:translate-x-full">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <Dialog.Title className="sr-only">
                     Navigation Menu
@@ -72,7 +72,7 @@ export function Navbar({ onOpenDemo, onOpenSignIn }: NavbarProps) {
                     aria-label="Close navigation menu"
                     className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-body hover:bg-surface-subtle"
                   >
-                    <X size={18} aria-hidden="true" />
+                    <XIcon size={18} aria-hidden="true" />
                   </Dialog.Close>
                 </div>
 

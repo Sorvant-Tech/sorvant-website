@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ShieldCheck } from "@phosphor-icons/react";
+import { ArrowRightIcon, ShieldCheckIcon } from "@phosphor-icons/react";
 import { siteConfig } from "@/config/site";
 import { DashboardMockup } from "./DashboardMockup";
 
@@ -14,13 +14,13 @@ export function HeroSection({ onOpenDemo }: HeroSectionProps) {
       {/* Subtle architectural grid backdrop */}
       <div
         aria-hidden="true"
-        className="bg-grid-slate pointer-events-none absolute inset-x-0 top-0 h-[480px] opacity-50 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_0%,black,transparent)]"
+        className="bg-grid-slate pointer-events-none absolute inset-x-0 top-0 h-120 opacity-50 mask-[radial-gradient(ellipse_65%_55%_at_50%_0%,black,transparent)]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <div className="animate-stagger-enter inline-flex items-center gap-2 rounded-full border border-border bg-surface-subtle px-3.5 py-1 text-xs font-medium text-body">
-            <ShieldCheck
+            <ShieldCheckIcon
               size={14}
               weight="fill"
               className="text-accent-text"
@@ -48,10 +48,10 @@ export function HeroSection({ onOpenDemo }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={onOpenDemo}
-                className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-accent ps-6 pe-[22px] text-sm font-medium text-white transition-[transform,background-color] duration-150 ease-out hover:bg-accent-hover motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] sm:w-auto"
+                className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-accent ps-6 pe-5.5 text-sm font-medium text-white transition-[transform,background-color] duration-150 ease-out hover:bg-accent-hover motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] sm:w-auto"
               >
                 <span>{siteConfig.primaryCta}</span>
-                <ArrowRight
+                <ArrowRightIcon
                   size={16}
                   aria-hidden="true"
                   className="transition-transform duration-150 ease-out motion-safe:group-hover:translate-x-0.5"

@@ -4,27 +4,27 @@ import { useState, useSyncExternalStore } from "react";
 import { Select } from "@base-ui/react/select";
 import { Tooltip } from "@base-ui/react/tooltip";
 import {
-  Books,
-  Buildings,
-  CaretUpDown,
-  ChartBar,
-  Check,
-  CheckSquareOffset,
-  ClipboardText,
-  ClockCountdown,
-  FileText,
-  FolderOpen,
-  GearSix,
-  Info,
-  ListChecks,
-  SlidersHorizontal,
-  SquaresFour,
-  WarningCircle,
+  BooksIcon,
+  BuildingsIcon,
+  CaretUpDownIcon,
+  CellTowerIcon,
+  ChartBarIcon,
+  CheckIcon,
+  CheckSquareOffsetIcon,
+  ClipboardTextIcon,
+  ClockCountdownIcon,
+  FileTextIcon,
+  FolderOpenIcon,
+  GearSixIcon,
+  InfoIcon,
+  ListChecksIcon,
+  SlidersHorizontalIcon,
+  SquaresFourIcon,
+  WarningCircleIcon,
 } from "@phosphor-icons/react";
 import {
   Bar,
   BarChart,
-  Cell,
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
   XAxis,
@@ -34,14 +34,14 @@ import { siteConfig } from "@/config/site";
 import { ORGANISATIONS_DATA } from "@/data/mockData";
 
 const SIDEBAR_ITEMS = [
-  { id: "overview", label: "Overview", icon: SquaresFour },
-  { id: "library", label: "Regulatory Library", icon: Books },
-  { id: "register", label: "Compliance Register", icon: ClipboardText },
-  { id: "applicability", label: "Applicability", icon: SlidersHorizontal },
-  { id: "tasks", label: "Tasks & Remediation", icon: ListChecks },
-  { id: "evidence", label: "Evidence", icon: FolderOpen },
-  { id: "reports", label: "Reports", icon: ChartBar },
-  { id: "settings", label: "Settings", icon: GearSix },
+  { id: "overview", label: "Overview", icon: SquaresFourIcon },
+  { id: "library", label: "Regulatory Library", icon: BooksIcon },
+  { id: "register", label: "Compliance Register", icon: ClipboardTextIcon },
+  { id: "applicability", label: "Applicability", icon: SlidersHorizontalIcon },
+  { id: "tasks", label: "Tasks & Remediation", icon: ListChecksIcon },
+  { id: "evidence", label: "Evidence", icon: FolderOpenIcon },
+  { id: "reports", label: "Reports", icon: ChartBarIcon },
+  { id: "settings", label: "Settings", icon: GearSixIcon },
 ] as const;
 
 type SidebarId = (typeof SIDEBAR_ITEMS)[number]["id"];
@@ -85,12 +85,12 @@ export function DashboardMockup() {
               aria-label="About this workspace preview"
               className="inline-flex items-center gap-1.5 rounded border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-muted transition-colors hover:text-foreground"
             >
-              <Info size={12} aria-hidden="true" />
+              <InfoIcon size={12} aria-hidden="true" />
               <span>Sample workspace</span>
             </Tooltip.Trigger>
             <Tooltip.Portal>
               <Tooltip.Positioner sideOffset={6} className="z-50">
-                <Tooltip.Popup className="max-w-xs rounded-md border border-border bg-ink px-3 py-2 text-xs text-ink-foreground shadow-lg transition-[transform,opacity] duration-150 ease-out data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:translate-y-1 motion-safe:data-[ending-style]:translate-y-1">
+                <Tooltip.Popup className="max-w-xs rounded-md border border-border bg-ink px-3 py-2 text-xs text-ink-foreground shadow-lg transition-[transform,opacity] duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:translate-y-1 `motion-safe:data-ending-style:translate-y-1">
                   Illustrative compliance workspace using sample Ghanaian regulatory data.
                 </Tooltip.Popup>
               </Tooltip.Positioner>
@@ -191,10 +191,10 @@ export function DashboardMockup() {
               >
                 <Select.Trigger
                   aria-label="Select organisation"
-                  className="inline-flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-xs font-medium text-foreground transition-colors hover:bg-surface-subtle sm:w-auto sm:min-w-[230px]"
+                  className="inline-flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-xs font-medium text-foreground transition-colors hover:bg-surface-subtle sm:w-auto sm:min-w-57.5"
                 >
                   <span className="inline-flex items-center gap-2 truncate">
-                    <Buildings
+                    <BuildingsIcon
                       size={14}
                       className="shrink-0 text-accent-text"
                       aria-hidden="true"
@@ -202,7 +202,7 @@ export function DashboardMockup() {
                     <Select.Value />
                   </span>
                   <Select.Icon>
-                    <CaretUpDown
+                    <CaretUpDownIcon
                       size={13}
                       className="text-muted"
                       aria-hidden="true"
@@ -211,12 +211,12 @@ export function DashboardMockup() {
                 </Select.Trigger>
                 <Select.Portal>
                   <Select.Positioner sideOffset={6} className="z-50">
-                    <Select.Popup className="min-w-[260px] overscroll-contain rounded-lg border border-border bg-surface p-1 shadow-lg transition-[transform,opacity] duration-150 ease-out data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-safe:data-[starting-style]:-translate-y-1 motion-safe:data-[ending-style]:-translate-y-1">
+                    <Select.Popup className="min-w-65 overscroll-contain rounded-lg border border-border bg-surface p-1 shadow-lg transition-[transform,opacity] duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:-translate-y-1 motion-safe:data-ending-style:-translate-y-1">
                       {ORGANISATIONS_DATA.map((item) => (
                         <Select.Item
                           key={item.id}
                           value={item.id}
-                          className="flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs text-body outline-none select-none data-[highlighted]:bg-surface-subtle data-[highlighted]:text-foreground"
+                          className="flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs text-body outline-none select-none data-highlighted:bg-surface-subtle data-highlighted:text-foreground"
                         >
                           <div>
                             <Select.ItemText className="font-medium text-foreground">
@@ -227,7 +227,7 @@ export function DashboardMockup() {
                             </div>
                           </div>
                           <Select.ItemIndicator>
-                            <Check
+                            <CheckIcon
                               size={14}
                               className="text-accent-text"
                               aria-hidden="true"
@@ -248,26 +248,26 @@ export function DashboardMockup() {
               label="Total obligations"
               value={org.kpis.totalObligations}
               sublabel="In library"
-              icon={FileText}
+              icon={FileTextIcon}
             />
             <KpiCard
               label="Applicable obligations"
               value={org.kpis.applicableObligations}
               sublabel="Scoped to licence"
-              icon={CheckSquareOffset}
+              icon={CheckSquareOffsetIcon}
               highlight
             />
             <KpiCard
               label="Pending reviews"
               value={org.kpis.pendingReviews}
               sublabel="Awaiting sign-off"
-              icon={ClockCountdown}
+              icon={ClockCountdownIcon}
             />
             <KpiCard
               label="Overdue tasks"
               value={org.kpis.overdueTasks}
               sublabel="Requires action"
-              icon={WarningCircle}
+              icon={WarningCircleIcon}
               darkEmphasis
             />
           </div>
@@ -285,7 +285,7 @@ export function DashboardMockup() {
                 </span>
               </div>
 
-              <div className="mt-3 h-[148px] w-full">
+              <div className="mt-3 h-37 w-full">
                 {isClient ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart
@@ -315,7 +315,7 @@ export function DashboardMockup() {
                       />
                       <Bar dataKey="count" radius={[0, 4, 4, 0]} barSize={16}>
                         {org.statusBreakdown.map((entry) => (
-                          <Cell key={entry.status} fill={entry.fill} />
+                          <CellTowerIcon key={entry.status} fill={entry.fill} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -404,7 +404,7 @@ export function DashboardMockup() {
             </div>
 
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[520px] text-left text-xs">
+              <table className="w-full min-w-130 text-left text-xs">
                 <thead>
                   <tr className="border-b border-border text-[11px] font-medium text-muted">
                     <th className="pb-2 font-medium">Task</th>

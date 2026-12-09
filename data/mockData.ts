@@ -43,6 +43,48 @@ export interface OrganisationDashboardData {
   remediationTasks: RemediationTaskItem[];
 }
 
+/**
+ * Returns a date string that is guaranteed to be at least `minMonthsAhead`
+ * months in the future from today. Year rollover is handled automatically.
+ *
+ * @param day          Desired day of month (1-31)
+ * @param monthOffset  Extra months to add on top of the minimum (default 0)
+ * @param minMonthsAhead  Minimum months into the future (default 1)
+ * @param prefix       Optional prefix ("Effective ", "Published ", etc.)
+ */
+function futureDate(
+  day: number,
+  monthOffset = 0,
+  minMonthsAhead = 1,
+  prefix = ""
+): string {
+  const now = new Date();
+  const target = new Date(now);
+
+  // Start from the first day of the month that is at least minMonthsAhead away
+  target.setDate(1);
+  target.setMonth(now.getMonth() + minMonthsAhead + monthOffset);
+
+  // Clamp day to a safe value for the target month
+  const daysInMonth = new Date(
+    target.getFullYear(),
+    target.getMonth() + 1,
+    0
+  ).getDate();
+  target.setDate(Math.min(day, daysInMonth));
+
+  const months = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+
+  const formatted = `${String(target.getDate()).padStart(2, "0")} ${
+    months[target.getMonth()]
+  } ${target.getFullYear()}`;
+
+  return prefix ? `${prefix}${formatted}` : formatted;
+}
+
 export const ORGANISATIONS_DATA: OrganisationDashboardData[] = [
   {
     id: "accrapay",
@@ -66,21 +108,21 @@ export const ORGANISATIONS_DATA: OrganisationDashboardData[] = [
         id: "upd-1",
         title: "Cyber & Information Security Directive — Incident Reporting Window",
         regulator: "Bank of Ghana (BoG)",
-        date: "Effective 15 Jan 2026",
+        date: futureDate(15, 0, 1, "Effective "),
         impactStatus: "High Impact",
       },
       {
         id: "upd-2",
         title: "Data Protection Registration Renewal & DPO Attestation Notice",
         regulator: "Data Protection Commission (DPC)",
-        date: "Published 04 Dec 2025",
+        date: futureDate(4, 0, 1, "Published "),
         impactStatus: "Medium Impact",
       },
       {
         id: "upd-3",
         title: "CII Directive — Annual Vulnerability Assessment Filing",
         regulator: "Cyber Security Authority (CSA)",
-        date: "Effective 01 Feb 2026",
+        date: futureDate(1, 1, 1, "Effective "),
         impactStatus: "High Impact",
       },
     ],
@@ -89,28 +131,28 @@ export const ORGANISATIONS_DATA: OrganisationDashboardData[] = [
         id: "tsk-1",
         title: "Update 24-hour BoG cyber incident escalation SOP",
         owner: "Kwame Mensah",
-        dueDate: "18 Dec 2025",
+        dueDate: futureDate(18),
         status: "In Progress",
       },
       {
         id: "tsk-2",
         title: "Upload Q4 AML/CFT transaction monitoring audit evidence",
         owner: "Abena Osei",
-        dueDate: "10 Dec 2025",
+        dueDate: futureDate(10),
         status: "Overdue",
       },
       {
         id: "tsk-3",
         title: "Complete DPC annual data processing inventory review",
         owner: "Kojo Boateng",
-        dueDate: "29 Dec 2025",
+        dueDate: futureDate(29),
         status: "Pending Review",
       },
       {
         id: "tsk-4",
         title: "Verify tier-3 KYC threshold controls in core ledger",
         owner: "Efua Appiah",
-        dueDate: "05 Dec 2025",
+        dueDate: futureDate(5),
         status: "Completed",
       },
     ],
@@ -137,21 +179,21 @@ export const ORGANISATIONS_DATA: OrganisationDashboardData[] = [
         id: "upd-4",
         title: "Quality of Service (QoS) Key Performance Indicator Thresholds",
         regulator: "National Communications Authority (NCA)",
-        date: "Effective 01 Jan 2026",
+        date: futureDate(1, 1, 1, "Effective "),
         impactStatus: "High Impact",
       },
       {
         id: "upd-5",
         title: "SIM Registration Biometric Audit Guidelines",
         regulator: "National Communications Authority (NCA)",
-        date: "Published 22 Nov 2025",
+        date: futureDate(22, 0, 1, "Published "),
         impactStatus: "Medium Impact",
       },
       {
         id: "upd-6",
         title: "Sectoral CERT Incident Coordination Protocol",
         regulator: "Cyber Security Authority (CSA)",
-        date: "Effective 10 Jan 2026",
+        date: futureDate(10, 1, 1, "Effective "),
         impactStatus: "Informational",
       },
     ],
@@ -160,21 +202,21 @@ export const ORGANISATIONS_DATA: OrganisationDashboardData[] = [
         id: "tsk-5",
         title: "Submit Greater Accra & Ashanti QoS drive-test logs",
         owner: "Yaw Darko",
-        dueDate: "19 Dec 2025",
+        dueDate: futureDate(19),
         status: "In Progress",
       },
       {
         id: "tsk-6",
         title: "Remediate subscriber consent retention gap on portal",
         owner: "Nana Ama Serwaa",
-        dueDate: "08 Dec 2025",
+        dueDate: futureDate(8),
         status: "Overdue",
       },
       {
         id: "tsk-7",
         title: "Review CSA annual penetration test attestation",
         owner: "Fiifi Coleman",
-        dueDate: "30 Dec 2025",
+        dueDate: futureDate(30),
         status: "Pending Review",
       },
     ],
@@ -201,21 +243,21 @@ export const ORGANISATIONS_DATA: OrganisationDashboardData[] = [
         id: "upd-7",
         title: "Grid Code Reliability & Outage Reporting Amendments",
         regulator: "Energy Commission",
-        date: "Effective 01 Feb 2026",
+        date: futureDate(1, 1, 1, "Effective "),
         impactStatus: "High Impact",
       },
       {
         id: "upd-8",
         title: "Occupational Safety & Substation Inspection Circular",
         regulator: "Energy Commission",
-        date: "Published 18 Nov 2025",
+        date: futureDate(18, 0, 1, "Published "),
         impactStatus: "Medium Impact",
       },
       {
         id: "upd-9",
         title: "Tier-2 Pension Contribution Remittance Compliance Notice",
         regulator: "National Pensions Regulatory Authority (NPRA)",
-        date: "Effective 01 Jan 2026",
+        date: futureDate(1, 1, 1, "Effective "),
         impactStatus: "Informational",
       },
     ],
@@ -224,21 +266,21 @@ export const ORGANISATIONS_DATA: OrganisationDashboardData[] = [
         id: "tsk-8",
         title: "Calibrate quarterly feeder reliability reporting template",
         owner: "Kofi Asante",
-        dueDate: "22 Dec 2025",
+        dueDate: futureDate(22),
         status: "In Progress",
       },
       {
         id: "tsk-9",
         title: "Upload Takoradi substation safety inspection certificates",
         owner: "Esi Sackey",
-        dueDate: "11 Dec 2025",
+        dueDate: futureDate(11),
         status: "Overdue",
       },
       {
         id: "tsk-10",
         title: "Verify contractor HSE compliance records",
         owner: "Samuel Tetteh",
-        dueDate: "03 Jan 2026",
+        dueDate: futureDate(3, 1),
         status: "Pending Review",
       },
     ],

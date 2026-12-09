@@ -295,6 +295,26 @@ body {
   outline-offset: 2px;
 }
 
+/* Text selection — high contrast on both light and dark backgrounds */
+::selection {
+  background: var(--accent);
+  color: var(--ink-foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  ::selection {
+    background: var(--accent-dark);
+    color: var(--foreground-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  ::selection {
+    background: light-dark(var(--accent-light), var(--accent-dark));
+    color: light-dark(var(--ink-foreground-light), var(--foreground-dark));
+  }
+}
+
 /* Layered surface elevation with forced-colors transparent border support */
 .surface-mockup {
   border: 1px solid transparent;

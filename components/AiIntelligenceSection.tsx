@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import {
-  CheckCircle,
+  CheckCircleIcon,
   FileSearchIcon,
-  Sparkle,
   SparkleIcon,
-  Tag,
-  UserCheck,
-  Warning,
+  TagIcon,
+  UserCheckIcon,
+  WarningIcon,
 } from "@phosphor-icons/react";
 import { AI_REVIEW_ITEMS } from "@/data/mockData";
 
@@ -23,13 +22,13 @@ const CAPABILITIES = [
     title: "Tagged by regulator, deadline, and owner",
     description:
       "Tags each obligation by regulator, sector, deadline, and owner, so you can see what applies to which entity.",
-    icon: Tag,
+    icon: TagIcon,
   },
   {
     title: "A person reviews every obligation first",
     description:
       "Nothing goes live on its own. Each draft obligation waits in a review queue until a compliance officer checks it and signs it off.",
-    icon: UserCheck,
+    icon: UserCheckIcon,
   },
 ];
 
@@ -240,7 +239,7 @@ export function AiIntelligenceSection() {
                       }`}
                     >
                       {currentStatus === "Approved" && (
-                        <CheckCircle
+                        <CheckCircleIcon
                           key={`${item.id}-approved`}
                           size={12}
                           weight="fill"
@@ -249,7 +248,7 @@ export function AiIntelligenceSection() {
                         />
                       )}
                       {currentStatus === "Changes Requested" && (
-                        <Warning
+                        <WarningIcon
                           key={`${item.id}-changes`}
                           size={12}
                           weight="fill"

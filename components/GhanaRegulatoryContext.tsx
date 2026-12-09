@@ -27,7 +27,7 @@ export function GhanaRegulatoryContext() {
           {GHANA_REGULATORS.map((reg) => (
             <div
               key={reg.abbr}
-              className="flex items-start justify-between gap-4 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-white/20 hover:bg-white/[0.05]"
+              className="flex items-start justify-between gap-4 rounded-lg border border-white/10 bg-white/3 px-4 py-3.5 transition-colors hover:border-white/20 hover:bg-white/5"
             >
               <div>
                 <h3 className="type-list-heading text-white">

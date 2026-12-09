@@ -133,50 +133,97 @@ export function AiIntelligenceSection() {
               <div className="space-y-4 p-5 sm:p-6">
                 {/* Document & Match Row */}
                 <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-muted">
-                      Regulatory Document
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-foreground">
-                      {item.documentName}
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted">
-                      {item.regulator} · {item.sourceReference}
-                    </p>
+                  {/* Every item is stacked in a single grid cell (inactive
+                      ones visibility:hidden) so this block — and therefore
+                      the whole card — always takes the tallest item's
+                      height. Switching documents then never resizes the
+                      card or shifts anything below it, at any width. */}
+                  <div className="grid">
+                    {AI_REVIEW_ITEMS.map((entry) => (
+                      <div
+                        key={entry.id}
+                        aria-hidden={entry.id !== item.id || undefined}
+                        className={`col-start-1 row-start-1 ${
+                          entry.id === item.id ? "" : "invisible"
+                        }`}
+                      >
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-muted">
+                          Regulatory Document
+                        </p>
+                        <p className="mt-1 text-sm font-semibold text-foreground">
+                          {entry.documentName}
+                        </p>
+                        <p className="mt-0.5 text-xs text-muted">
+                          {entry.regulator} · {entry.sourceReference}
+                        </p>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-2.5 py-1 text-xs font-medium text-foreground">
-                      <span className="h-2 w-2 rounded-full bg-accent" />
-                      Match score:{" "}
-                      <span className="font-mono font-semibold text-accent-text">
-                        {item.confidence}%
-                      </span>
-                    </span>
-                    <span className="text-[11px] text-muted">
-                      {item.classification}
-                    </span>
+                  <div className="grid shrink-0 justify-items-start sm:justify-items-end">
+                    {AI_REVIEW_ITEMS.map((entry) => (
+                      <div
+                        key={entry.id}
+                        aria-hidden={entry.id !== item.id || undefined}
+                        className={`col-start-1 row-start-1 flex flex-col items-start gap-1.5 sm:items-end ${
+                          entry.id === item.id ? "" : "invisible"
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-2.5 py-1 text-xs font-medium text-foreground">
+                          <span className="h-2 w-2 rounded-full bg-accent" />
+                          Match score:{" "}
+                          <span className="font-mono font-semibold text-accent-text">
+                            {entry.confidence}%
+                          </span>
+                        </span>
+                        <span className="text-[11px] text-muted">
+                          {entry.classification}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* Extracted Requirement */}
+                {/* Extracted Requirement — stacked the same way as the
+                    document header above, so its height is the tallest
+                    item's on every document. */}
                 <div className="rounded-lg border border-border bg-surface-subtle p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                     Extracted Requirement
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-body">
-                    “{item.extractedRequirement}”
-                  </p>
+                  <div className="mt-1.5 grid">
+                    {AI_REVIEW_ITEMS.map((entry) => (
+                      <p
+                        key={entry.id}
+                        aria-hidden={entry.id !== item.id || undefined}
+                        className={`col-start-1 row-start-1 text-sm leading-relaxed text-body ${
+                          entry.id === item.id ? "" : "invisible"
+                        }`}
+                      >
+                        “{entry.extractedRequirement}”
+                      </p>
+                    ))}
+                  </div>
                 </div>
 
-                {/* Suggested Obligation */}
+                {/* Suggested Obligation — stacked likewise. */}
                 <div className="rounded-lg border bg-accent/5 border-accent/25 p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-accent-text">
                     Suggested Compliance Obligation
                   </p>
-                  <p className="mt-1.5 text-sm font-medium leading-relaxed text-foreground">
-                    {item.suggestedObligation}
-                  </p>
+                  <div className="mt-1.5 grid">
+                    {AI_REVIEW_ITEMS.map((entry) => (
+                      <p
+                        key={entry.id}
+                        aria-hidden={entry.id !== item.id || undefined}
+                        className={`col-start-1 row-start-1 text-sm font-medium leading-relaxed text-foreground ${
+                          entry.id === item.id ? "" : "invisible"
+                        }`}
+                      >
+                        {entry.suggestedObligation}
+                      </p>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Reviewer Status + Actions */}

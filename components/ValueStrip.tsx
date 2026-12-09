@@ -478,7 +478,11 @@ function ApplicabilityIllustration() {
       <SvgText x={24} y={48} size={11} mono spacing={1.5} fill={MUTED}>
         EVERY REQUIREMENT
       </SvgText>
-      <SvgText x={504} y={48} size={11} mono spacing={1.5} fill={ACCENT_TEXT}>
+      {/* Header for the obligations column, sitting directly above the
+          first card (top at y=102) and left-aligned with the cards —
+          mirroring EVERY REQUIREMENT, whose baseline sits 24 units
+          above the library stack (top at y=72). */}
+      <SvgText x={504} y={78} size={11} mono spacing={1.5} fill={ACCENT_TEXT}>
         APPLIES TO YOU
       </SvgText>
 
@@ -567,7 +571,18 @@ function ApplicabilityIllustration() {
             opacity={i === 1 ? 1 : 0.55}
           />
         ))}
-        <SvgText x={44} y={328} size={10.5} mono spacing={1.2} fill={FAINT}>
+        {/* Centred in the stack (x=24..214, centre 119) and sized to fit
+            inside it — at the size the other mono footers use this string
+            is wider than the box and spills over its right edge. */}
+        <SvgText
+          x={119}
+          y={328}
+          size={9}
+          mono
+          spacing={0.6}
+          anchor="middle"
+          fill={FAINT}
+        >
           ACTS · DIRECTIVES · CIRCULARS
         </SvgText>
       </g>
@@ -711,7 +726,8 @@ function ApplicabilityIllustration() {
         );
       })}
 
-      <SvgText x={492} y={340} size={12.5} fill={FAINT}>
+      {/* Centred under the obligations column (x=504..736, centre 620). */}
+      <SvgText x={620} y={340} size={12.5} anchor="middle" fill={FAINT}>
         Everything else stays in the library.
       </SvgText>
     </svg>
@@ -790,16 +806,27 @@ function WorkflowIllustration() {
         strokeDasharray="3 7"
       />
 
-      <SvgText x={40} y={56} size={11} mono spacing={1.5} fill={FAINT}>
+      {/* Left-aligned with the first node's labels below (centred on
+          cx=64: the mono detail starts at x≈22, the title at x≈24) —
+          not the guide line at x=40, which left it looking indented. */}
+      <SvgText
+        x={22}
+        y={56}
+        size={11}
+        mono
+        spacing={1.5}
+        anchor="start"
+        fill={FAINT}
+      >
         ONE OBLIGATION, END TO END
       </SvgText>
       <SvgText
-        x={720}
+        x={380}
         y={368}
         size={11}
         mono
         spacing={1.5}
-        anchor="end"
+        anchor="middle"
         fill={FAINT}
       >
         EVERY STEP OWNED, DATED, TRACEABLE

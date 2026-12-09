@@ -38,6 +38,21 @@ tools:
             - npm root *
             - ls $(npm root -g)
             - '"/Users/delaakakpo/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing" *'
+            - pwd
+            - fc-list
+            - which python3
+            - which chromium google-chrome "Google Chrome" safari playwright node *
+            - mkdir *
+            - which convert magick *
+            - which *
+            - sed *
+            - /opt/anaconda3/bin/python3 *
+            - sleep 2
+            - cd *
+            - sleep 6
+            - seq 1 *
+            - break
+            - git show *
 paths:
     allow:
         - path: /var/folders/q0/_6vt1s295xzbfn_ytgv4rg9w0000gn/T/**

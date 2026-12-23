@@ -424,3 +424,154 @@ body {
     animation: vulcan-illustration-halo 3.6s ease-out infinite;
   }
 }
+
+/* Isometric technical drawings ("Why Sorvant" figures)
+   Shading by role, mapped from the design tokens: surface card ->
+   --iso-surface, foreground -> --iso-ink, accent -> --iso-accent.
+   Tops are lightest, left faces next, right faces darkest; the
+   accent roles swap in only on the part each figure's data controls.
+   One stroke width throughout; the projection bakes in the scale. */
+.iso {
+  --iso-surface: var(--surface-card);
+  --iso-ink: var(--foreground);
+  --iso-accent: var(--accent);
+  --iso-top: var(--iso-surface);
+  --iso-left: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 3%);
+  --iso-right: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 7%);
+  --iso-edge: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 32%);
+  --iso-etch: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 16%);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.iso .iso-top {
+  fill: var(--iso-top);
+  stroke: var(--iso-edge);
+}
+
+.iso .iso-left {
+  fill: var(--iso-left);
+}
+
+.iso .iso-right {
+  fill: var(--iso-right);
+}
+
+.iso .iso-edges {
+  fill: none;
+  stroke: var(--iso-edge);
+}
+
+.iso .iso-etch {
+  fill: none;
+  stroke: var(--iso-etch);
+}
+
+.iso .iso-etch-strong {
+  fill: none;
+  stroke: var(--iso-edge);
+}
+
+.iso .iso-etchline {
+  fill: var(--iso-etch);
+  stroke: none;
+}
+
+.iso .iso-light {
+  fill: var(--iso-accent);
+  stroke: none;
+}
+
+.iso .iso-badge {
+  fill: var(--iso-accent);
+  stroke: none;
+}
+
+.iso .iso-connector {
+  fill: none;
+  stroke: var(--iso-edge);
+}
+
+.iso .iso-connector-accent {
+  fill: none;
+  stroke: var(--iso-accent);
+}
+
+.iso .iso-leader {
+  stroke: var(--iso-edge);
+  stroke-width: 1;
+}
+
+.iso .iso-anchor {
+  fill: var(--iso-surface);
+  stroke: var(--iso-edge);
+  stroke-width: 1;
+}
+
+.iso .iso-accent-line {
+  fill: none;
+  stroke: var(--iso-accent);
+}
+
+.iso .iso-trace {
+  fill: none;
+  stroke: var(--iso-edge);
+  stroke-dasharray: 4 4;
+}
+
+/* Figure labels at small widths: names stay and grow slightly,
+   long values swap for short ones, so nothing dangles or vanishes
+   below sm. Desktop (>639px) keeps the full label set. */
+.iso .iso-lv-short {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .iso .iso-lv-full {
+    display: none;
+  }
+
+  .iso .iso-lv-short {
+    display: block;
+  }
+
+  .iso .iso-name {
+    font-size: 14px;
+  }
+
+  .iso .iso-value {
+    font-size: 12px;
+  }
+
+  .iso .iso-footer {
+    font-size: 10px;
+  }
+}
+
+.iso .iso-accent-solid {
+  --iso-top: color-mix(in oklab, var(--iso-surface), var(--iso-accent) 8%);
+  --iso-left: color-mix(in oklab, var(--iso-surface), var(--iso-accent) 16%);
+  --iso-right: color-mix(in oklab, var(--iso-surface), var(--iso-accent) 26%);
+  --iso-edge: var(--iso-accent);
+}
+
+.iso .iso-dashed .iso-top {
+  stroke-dasharray: 4 3.5;
+}
+
+/* On a dark surface the mixes run toward a light ink, so set the
+   faces by hand to keep the top the lightest. */
+@media (prefers-color-scheme: dark) {
+  .iso {
+    --iso-top: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 8%);
+    --iso-left: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 4%);
+    --iso-right: var(--iso-surface);
+  }
+
+  .iso .iso-accent-solid {
+    --iso-top: color-mix(in oklab, var(--iso-surface), var(--iso-accent) 26%);
+    --iso-left: color-mix(in oklab, var(--iso-surface), var(--iso-accent) 18%);
+    --iso-right: color-mix(in oklab, var(--iso-surface), var(--iso-accent) 10%);
+  }
+}
